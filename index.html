@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Para Você minha Bela 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .flower {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-50px) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(360deg); }
+  }
+
+  .card, .finalCard {
+    background: white;
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: appear 0.9s ease forwards;
+    opacity: 0;
+    transform: scale(0.7);
+    max-width: 400px;
+  }
+
+  @keyframes appear {
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .heart {
+    font-size: 4rem;
+    color: #e25555;
+    animation: beat 1.2s infinite;
+  }
+
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.25); }
+  }
+
+  button {
+    padding: 10px 25px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  #yesBtn {
+    background: #e25555;
+    color: white;
+  }
+
+  #yesBtn:hover {
+    background: #c44444;
+  }
+
+  #noBtn {
+    background: #ccc;
+    transition: 0.2s;
+    position: relative;
+  }
+
+  /* CENTRALIZAÇÃO DA FOTO */
+  #photoContainer {
+    width: 100%;
+    height: 250px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .photo {
+    width: 230px;
+    height: 230px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 3px solid #e25555;
+    display: none;
+  }
+
+  #finalLink {
+    margin-top: 20px;
+    display: none;
+    font-size: 1.1rem;
+  }
+
+  #finalLink a {
+    color: #e25555;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  #finalLink a:hover {
+    text-decoration: underline;
+  }
+
+  #final {
+    display: none;
+  }
+
+</style>
+</head>
+
+<body>
+
+<!-- MÚSICA -->
+<audio id="musica" loop>
+  <source src="audio.mp3.opus" type="audio/mpeg">
+</audio>
+
+<!-- PRIMEIRA TELA -->
+<div class="card" id="mainCard">
+  <div class="heart">❤</div>
+  <h1>Oi amor... 🥺💖</h1>
+  <p>Eu só queria te perguntar uma coisinha...<br>Você me ama? 😊</p>
+
+  <button id="yesBtn">Sim 💘</button>
+  <button id="noBtn">Não 😭</button>
+</div>
+
+<!-- TELA FINAL -->
+<div class="finalCard" id="final">
+
+  <div id="photoContainer">
+    <img id="photo" class="photo" src="" alt="Foto">
+  </div>
+
+  <h1>💖 Eu te amo muito meu amor💖</h1>
+
+  <p id="msg">
+    Você é minha luz minha princesa, você me inspira, você é tudo, você é tudo que eu sempre quis, que eu sempre amei. Obrigado por sempre ter ficado ao meu lado, estou torcendo por ti sempre. Preciso muito ver nossa Aurora com seu cabelo e seu sorriso ❤  
+  </p>
+
+  <div id="finalLink">
+    <a id="ytLink" href="https://youtu.be/WmYUoXtG6ig?si=4XfxKnbcmjEbWb--" target="_blank">Clique aqui 💕</a>
+  </div>
+
+</div>
+
+<script>
+  // Botão NÃO que foge
+  const noBtn = document.getElementById("noBtn");
+
+  noBtn.addEventListener("mouseenter", () => {
+    const x = Math.random() * 300 - 150;
+    const y = Math.random() * 300 - 150;
+    noBtn.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+  // Suas 5 fotos
+  const fotos = [
+    "amor.jpg",
+    "beijao.jpg",
+    "vestido.jpg",
+    "beijoo.jpg",
+    "love.jpg"
+  ];
+
+  // Botão SIM
+  document.getElementById("yesBtn").onclick = () => {
+
+    // Música começa aqui 🎵
+    document.getElementById("musica").play();
+
+    const mainCard = document.getElementById("mainCard");
+    const finalCard = document.getElementById("final");
+    const photo = document.getElementById("photo");
+    const link = document.getElementById("finalLink");
+
+
+    // Esconde a tela principal suavemente
+    mainCard.style.transition = "0.6s";
+    mainCard.style.opacity = "0";
+    mainCard.style.transform = "scale(0.6)";
+
+    setTimeout(() => {
+      mainCard.style.display = "none";
+
+      finalCard.style.display = "block";
+      setTimeout(() => {
+        finalCard.style.opacity = "1";
+        finalCard.style.transform = "scale(1)";
+        photo.style.display = "block";
+        link.style.display = "block";
+      }, 100);
+    }, 500);
+
+    // Carrossel de imagens
+    let index = 0;
+    photo.src = fotos[index];
+
+    setInterval(() => {
+      index = (index + 1) % fotos.length;
+      photo.src = fotos[index];
+    }, 2500);
+  };
+
+  // Flores caindo
+  function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 6000);
+  }
+
+  setInterval(createFlower, 400);
+</script>
+
+</body>
+</html>
